@@ -1,0 +1,791 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xmi:XMI xmlns:uml="http://www.eclipse.org/uml2/3.0.0/UML" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmi:version="2.1">
+  <uml:Model xmi:id="model" name="MilkAnalyzer">
+    <packagedElement xmi:type="uml:Package" xmi:id="pk1" name="Types">
+      <ownedComment xmi:type="uml:Comment" xmi:id="cm2" annotatedElement="pk1">
+        <body>Базовые типы данных</body>
+      </ownedComment>
+      <packagedElement xmi:type="uml:PrimitiveType" xmi:id="t3" name="String" />
+      <packagedElement xmi:type="uml:PrimitiveType" xmi:id="t4" name="Integer" />
+      <packagedElement xmi:type="uml:PrimitiveType" xmi:id="t5" name="Real" />
+      <packagedElement xmi:type="uml:PrimitiveType" xmi:id="t6" name="Boolean" />
+      <packagedElement xmi:type="uml:PrimitiveType" xmi:id="t7" name="DateTime" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="pk8" name="Domain">
+      <ownedComment xmi:type="uml:Comment" xmi:id="cm9" annotatedElement="pk8">
+        <body>Доменная модель: данные предметной области, без работы с железом</body>
+      </ownedComment>
+      <packagedElement xmi:type="uml:Enumeration" xmi:id="e10" name="CellStatus">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm11" annotatedElement="e10">
+          <body>Состояние ячейки лотка</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l12" name="WAITING" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm13" annotatedElement="l12">
+          <body>ждёт</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l14" name="IN_PROGRESS" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm15" annotatedElement="l14">
+          <body>в работе</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l16" name="DONE" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm17" annotatedElement="l16">
+          <body>готово</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l18" name="ERROR" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm19" annotatedElement="l18">
+          <body>ошибка</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l20" name="SKIPPED" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm21" annotatedElement="l20">
+          <body>пропущена</body>
+        </ownedComment>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Enumeration" xmi:id="e22" name="Liquid">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm23" annotatedElement="e22">
+          <body>Жидкость для промывки</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l24" name="WATER" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm25" annotatedElement="l24">
+          <body>вода</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l26" name="ACID" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm27" annotatedElement="l26">
+          <body>кислота</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l28" name="SOLUTION" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm29" annotatedElement="l28">
+          <body>моющий раствор</body>
+        </ownedComment>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Enumeration" xmi:id="e30" name="FlaskState">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm31" annotatedElement="e30">
+          <body>Состояние колбы вискозиметра</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l32" name="MEASURING" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm33" annotatedElement="l32">
+          <body>меряет</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l34" name="WASHING" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm35" annotatedElement="l34">
+          <body>моется/продувается</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l36" name="WAITING" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm37" annotatedElement="l36">
+          <body>ждёт</body>
+        </ownedComment>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Enumeration" xmi:id="e38" name="ErrorPolicy">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm39" annotatedElement="e38">
+          <body>Что делать при ошибке на ячейке</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l40" name="SKIP" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm41" annotatedElement="l40">
+          <body>пропустить, но не больше N подряд</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l42" name="STOP" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm43" annotatedElement="l42">
+          <body>остановить анализ</body>
+        </ownedComment>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Enumeration" xmi:id="e44" name="AverageMode">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm45" annotatedElement="e44">
+          <body>Режим среднего трёх измерений (уточняется)</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l46" name="OFF" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm47" annotatedElement="l46">
+          <body>выкл</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l48" name="THREE_SAMPLINGS" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm49" annotatedElement="l48">
+          <body>3 забора из одной ячейки</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l50" name="THREE_FLASKS" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm51" annotatedElement="l50">
+          <body>одна проба в 3 колбы</body>
+        </ownedComment>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Enumeration" xmi:id="e52" name="Indicator">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm53" annotatedElement="e52">
+          <body>Измеряемый показатель</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l54" name="FAT" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm55" annotatedElement="l54">
+          <body>жир</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l56" name="SNF" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm57" annotatedElement="l56">
+          <body>СОМО</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l58" name="DENSITY" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm59" annotatedElement="l58">
+          <body>плотность</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l60" name="PROTEIN" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm61" annotatedElement="l60">
+          <body>белок</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l62" name="LACTOSE" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm63" annotatedElement="l62">
+          <body>лактоза</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l64" name="SALTS" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm65" annotatedElement="l64">
+          <body>соли</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l66" name="WATER_ADDED" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm67" annotatedElement="l66">
+          <body>добавленная вода</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l68" name="FREEZING_POINT" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm69" annotatedElement="l68">
+          <body>точка замерзания</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l70" name="SOMATIC" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm71" annotatedElement="l70">
+          <body>соматические клетки</body>
+        </ownedComment>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Enumeration" xmi:id="e72" name="Position">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm73" annotatedElement="e72">
+          <body>Служебные позиции робота кроме ячеек</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l74" name="HOME" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm75" annotatedElement="l74">
+          <body>исходная</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l76" name="WASH_1" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm77" annotatedElement="l76">
+          <body>ёмкость 1</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l78" name="WASH_2" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm79" annotatedElement="l78">
+          <body>ёмкость 2</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l80" name="WASH_3" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm81" annotatedElement="l80">
+          <body>ёмкость 3</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="l82" name="DRAIN" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm83" annotatedElement="l82">
+          <body>слив (уточняется)</body>
+        </ownedComment>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c84" name="Tray">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm85" annotatedElement="c84">
+          <body>Лоток: 60 ячеек (6×10) и 3 ёмкости промывки перед первой строкой. Температуру поддерживает сам лоток.</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a180" name="rows" type="t4" visibility="public" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm181" annotatedElement="a180">
+          <body>6</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a182" name="columns" type="t4" visibility="public" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm183" annotatedElement="a182">
+          <body>10</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a184" name="setTemperature" type="t5" visibility="public" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm185" annotatedElement="a184">
+          <body>уставка, °C</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a186" name="tolerance" type="t5" visibility="public" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm187" annotatedElement="a186">
+          <body>допустимое отклонение, °C</body>
+        </ownedComment>
+        <ownedOperation xmi:id="o188" name="cellAt" visibility="public">
+          <ownedParameter xmi:id="p189" name="number" type="t4" direction="in" />
+          <ownedParameter xmi:id="p190" name="return" type="c86" direction="return" />
+        </ownedOperation>
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm191" annotatedElement="o188">
+          <body>номер ячейки → ячейка (строка/столбец)</body>
+        </ownedComment>
+        <ownedOperation xmi:id="o192" name="isTemperatureOk" visibility="public">
+          <ownedParameter xmi:id="p193" name="current" type="t5" direction="in" />
+          <ownedParameter xmi:id="p194" name="return" type="t6" direction="return" />
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c86" name="Cell">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm87" annotatedElement="c86">
+          <body>Ячейка лотка с пробой</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a195" name="number" type="t4" visibility="public" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm196" annotatedElement="a195">
+          <body>1..60</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a197" name="row" type="t4" visibility="public" />
+        <ownedAttribute xmi:id="a198" name="column" type="t4" visibility="public" />
+        <ownedAttribute xmi:id="a199" name="supplier" type="t3" visibility="public" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm200" annotatedElement="a199">
+          <body>поставщик</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a201" name="note" type="t3" visibility="public" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm202" annotatedElement="a201">
+          <body>примечание</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a203" name="status" type="e10" visibility="public" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c88" name="WashContainer">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm89" annotatedElement="c88">
+          <body>Ёмкость с промывочной жидкостью (их 3, за наполнением следит лаборант)</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a204" name="number" type="t4" visibility="public" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm205" annotatedElement="a204">
+          <body>1..3</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a206" name="liquid" type="e22" visibility="public" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c90" name="MeasurementResult">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm91" annotatedElement="c90">
+          <body>Результат анализа одной пробы. Хранятся и сырые, и исправленные значения — чтобы можно было пересчитать.</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a207" name="timestamp" type="t7" visibility="public" />
+        <ownedAttribute xmi:id="a208" name="flaskNumber" type="t4" visibility="public" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm209" annotatedElement="a208">
+          <body>колба вискозиметра</body>
+        </ownedComment>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c92" name="IndicatorValue">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm93" annotatedElement="c92">
+          <body>Значение одного показателя</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a210" name="indicator" type="e52" visibility="public" />
+        <ownedAttribute xmi:id="a211" name="raw" type="t5" visibility="public" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm212" annotatedElement="a211">
+          <body>от прибора</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a213" name="corrected" type="t5" visibility="public" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm214" annotatedElement="a213">
+          <body>после калибровки</body>
+        </ownedComment>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c94" name="CalibrationProfile">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm95" annotatedElement="c94">
+          <body>Калибровочная таблица для вида молока (Коровье, Козье, ...)</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a215" name="milkType" type="t3" visibility="public" />
+        <ownedAttribute xmi:id="a216" name="isBase" type="t6" visibility="public" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm217" annotatedElement="a216">
+          <body>базовая калибровка</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a218" name="modifiedAt" type="t7" visibility="public" />
+        <ownedAttribute xmi:id="a219" name="modifiedBy" type="t3" visibility="public" />
+        <ownedOperation xmi:id="o220" name="apply" visibility="public">
+          <ownedParameter xmi:id="p221" name="indicator" type="e52" direction="in" />
+          <ownedParameter xmi:id="p222" name="raw" type="t5" direction="in" />
+          <ownedParameter xmi:id="p223" name="return" type="t5" direction="return" />
+        </ownedOperation>
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm224" annotatedElement="o220">
+          <body>пересчитать значение</body>
+        </ownedComment>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c96" name="CalibrationCoefficient">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm97" annotatedElement="c96">
+          <body>Поправка для одного показателя</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a225" name="indicator" type="e52" visibility="public" />
+        <ownedAttribute xmi:id="a226" name="offset" type="t5" visibility="public" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm227" annotatedElement="a226">
+          <body>смещение</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a228" name="factor" type="t5" visibility="public" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm229" annotatedElement="a228">
+          <body>множитель (если нужен)</body>
+        </ownedComment>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c98" name="Correction">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm99" annotatedElement="c98">
+          <body>Ручная коррекция результатов, всегда записывается в журнал</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a230" name="indicator" type="e52" visibility="public" />
+        <ownedAttribute xmi:id="a231" name="value" type="t5" visibility="public" />
+        <ownedAttribute xmi:id="a232" name="madeBy" type="t3" visibility="public" />
+        <ownedAttribute xmi:id="a233" name="madeAt" type="t7" visibility="public" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c100" name="WashRecipe">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm101" annotatedElement="c100">
+          <body>Рецепт промывки: стартовая, регулярная, финальная, аварийная</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a234" name="name" type="t3" visibility="public" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c102" name="WashStep">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm103" annotatedElement="c102">
+          <body>Шаг рецепта: какую жидкость, сколько и сколько раз</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a235" name="order" type="t4" visibility="public" />
+        <ownedAttribute xmi:id="a236" name="volumeMl" type="t5" visibility="public" />
+        <ownedAttribute xmi:id="a237" name="repeats" type="t4" visibility="public" />
+        <ownedAttribute xmi:id="a238" name="blowAfter" type="t6" visibility="public" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm239" annotatedElement="a238">
+          <body>продувка после шага</body>
+        </ownedComment>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c104" name="Flask">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm105" annotatedElement="c104">
+          <body>Колба вискозиметра (их 5, работают по кругу)</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a240" name="number" type="t4" visibility="public" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm241" annotatedElement="a240">
+          <body>1..5</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a242" name="state" type="e30" visibility="public" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c106" name="Settings">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm107" annotatedElement="c106">
+          <body>Настройки работы</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a243" name="demoMode" type="t6" visibility="public" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm244" annotatedElement="a243">
+          <body>отключает проверку температуры</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a245" name="errorPolicy" type="e38" visibility="public" />
+        <ownedAttribute xmi:id="a246" name="maxErrorsInRow" type="t4" visibility="public" />
+        <ownedAttribute xmi:id="a247" name="averageMode" type="e44" visibility="public" />
+        <ownedAttribute xmi:id="a248" name="autoPrint" type="t6" visibility="public" />
+        <ownedAttribute xmi:id="a249" name="washRecipe" type="t3" visibility="public" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm250" annotatedElement="a249">
+          <body>рецепт регулярной промывки</body>
+        </ownedComment>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="as329" name="" memberEnd="end330 end331" navigableOwnedEnd="end330">
+        <ownedEnd xmi:id="end330" name="cells" type="c86" association="as329" aggregation="composite">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="m332" value="60" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="m333" value="60" />
+        </ownedEnd>
+        <ownedEnd xmi:id="end331" name="tray" type="c84" association="as329">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="m334" value="1" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="m335" value="1" />
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="as336" name="" memberEnd="end337 end338" navigableOwnedEnd="end337">
+        <ownedEnd xmi:id="end337" name="washContainers" type="c88" association="as336" aggregation="composite">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="m339" value="3" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="m340" value="3" />
+        </ownedEnd>
+        <ownedEnd xmi:id="end338" name="tray" type="c84" association="as336">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="m341" value="1" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="m342" value="1" />
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="as343" name="" memberEnd="end344 end345" navigableOwnedEnd="end344">
+        <ownedEnd xmi:id="end344" name="results" type="c90" association="as343">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="m346" value="0" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="m347" value="*" />
+        </ownedEnd>
+        <ownedEnd xmi:id="end345" name="cell" type="c86" association="as343">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="m348" value="1" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="m349" value="1" />
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="as350" name="" memberEnd="end351 end352" navigableOwnedEnd="end351">
+        <ownedEnd xmi:id="end351" name="values" type="c92" association="as350" aggregation="composite">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="m353" value="1" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="m354" value="*" />
+        </ownedEnd>
+        <ownedEnd xmi:id="end352" name="result" type="c90" association="as350">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="m355" value="1" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="m356" value="1" />
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="as357" name="" memberEnd="end358 end359" navigableOwnedEnd="end358">
+        <ownedEnd xmi:id="end358" name="calibration" type="c94" association="as357">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="m360" value="1" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="m361" value="1" />
+        </ownedEnd>
+        <ownedEnd xmi:id="end359" name="results" type="c90" association="as357">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="m362" value="0" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="m363" value="*" />
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="as364" name="" memberEnd="end365 end366" navigableOwnedEnd="end365">
+        <ownedEnd xmi:id="end365" name="corrections" type="c98" association="as364">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="m367" value="0" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="m368" value="*" />
+        </ownedEnd>
+        <ownedEnd xmi:id="end366" name="result" type="c90" association="as364">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="m369" value="1" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="m370" value="1" />
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="as371" name="" memberEnd="end372 end373" navigableOwnedEnd="end372">
+        <ownedEnd xmi:id="end372" name="coefficients" type="c96" association="as371" aggregation="composite">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="m374" value="1" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="m375" value="*" />
+        </ownedEnd>
+        <ownedEnd xmi:id="end373" name="profile" type="c94" association="as371">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="m376" value="1" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="m377" value="1" />
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="as378" name="" memberEnd="end379 end380" navigableOwnedEnd="end379">
+        <ownedEnd xmi:id="end379" name="steps" type="c102" association="as378" aggregation="composite">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="m381" value="1" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="m382" value="*" />
+        </ownedEnd>
+        <ownedEnd xmi:id="end380" name="recipe" type="c100" association="as378">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="m383" value="1" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="m384" value="1" />
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="as385" name="" memberEnd="end386 end387" navigableOwnedEnd="end386">
+        <ownedEnd xmi:id="end386" name="container" type="c88" association="as385">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="m388" value="1" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="m389" value="1" />
+        </ownedEnd>
+        <ownedEnd xmi:id="end387" name="steps" type="c102" association="as385">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="m390" value="0" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="m391" value="*" />
+        </ownedEnd>
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="pk108" name="Devices">
+      <ownedComment xmi:type="uml:Comment" xmi:id="cm109" annotatedElement="pk108">
+        <body>Интерфейсы устройств. Бизнес-логика знает только их; за ними — реальный драйвер или симулятор.</body>
+      </ownedComment>
+      <packagedElement xmi:type="uml:Interface" xmi:id="c110" name="IRobot">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm111" annotatedElement="c110">
+          <body>Механизм забора: перемещение, игла, миксер</body>
+        </ownedComment>
+        <ownedOperation xmi:id="o251" name="home" visibility="public" isAbstract="true" />
+        <ownedOperation xmi:id="o252" name="moveToCell" visibility="public" isAbstract="true">
+          <ownedParameter xmi:id="p253" name="number" type="t4" direction="in" />
+        </ownedOperation>
+        <ownedOperation xmi:id="o254" name="moveToPosition" visibility="public" isAbstract="true">
+          <ownedParameter xmi:id="p255" name="position" type="e72" direction="in" />
+        </ownedOperation>
+        <ownedOperation xmi:id="o256" name="needleDown" visibility="public" isAbstract="true" />
+        <ownedOperation xmi:id="o257" name="needleUp" visibility="public" isAbstract="true" />
+        <ownedOperation xmi:id="o258" name="mix" visibility="public" isAbstract="true">
+          <ownedParameter xmi:id="p259" name="seconds" type="t5" direction="in" />
+        </ownedOperation>
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm260" annotatedElement="o258">
+          <body>перемешать пробу</body>
+        </ownedComment>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Interface" xmi:id="c112" name="IPumps">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm113" annotatedElement="c112">
+          <body>Перистальтические насосы: 1 — вода/промывка, 2 — проба, 3 — реактив (уточняется); по варианту Б у линии анализатора свой насос</body>
+        </ownedComment>
+        <ownedOperation xmi:id="o261" name="run" visibility="public" isAbstract="true">
+          <ownedParameter xmi:id="p262" name="pump" type="t4" direction="in" />
+          <ownedParameter xmi:id="p263" name="volumeMl" type="t5" direction="in" />
+        </ownedOperation>
+        <ownedOperation xmi:id="o264" name="stopAll" visibility="public" isAbstract="true" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Interface" xmi:id="c114" name="IViscometer">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm115" annotatedElement="c114">
+          <body>Вискозиметр, 5 колб; управляется по Modbus</body>
+        </ownedComment>
+        <ownedOperation xmi:id="o265" name="measure" visibility="public" isAbstract="true">
+          <ownedParameter xmi:id="p266" name="flask" type="t4" direction="in" />
+          <ownedParameter xmi:id="p267" name="return" type="t5" direction="return" />
+        </ownedOperation>
+        <ownedOperation xmi:id="o268" name="washFlask" visibility="public" isAbstract="true">
+          <ownedParameter xmi:id="p269" name="flask" type="t4" direction="in" />
+        </ownedOperation>
+        <ownedOperation xmi:id="o270" name="blowFlask" visibility="public" isAbstract="true">
+          <ownedParameter xmi:id="p271" name="flask" type="t4" direction="in" />
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Interface" xmi:id="c116" name="IAnalyzer">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm117" annotatedElement="c116">
+          <body>Анализатор показателей молока</body>
+        </ownedComment>
+        <ownedOperation xmi:id="o272" name="measure" visibility="public" isAbstract="true">
+          <ownedParameter xmi:id="p273" name="return" type="c90" direction="return" />
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Interface" xmi:id="c118" name="ITrayThermostat">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm119" annotatedElement="c118">
+          <body>Термостат лотка</body>
+        </ownedComment>
+        <ownedOperation xmi:id="o274" name="readTemperature" visibility="public" isAbstract="true">
+          <ownedParameter xmi:id="p275" name="return" type="t5" direction="return" />
+        </ownedOperation>
+        <ownedOperation xmi:id="o276" name="setTemperature" visibility="public" isAbstract="true">
+          <ownedParameter xmi:id="p277" name="value" type="t5" direction="in" />
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Interface" xmi:id="c120" name="ILevelSensors">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm121" annotatedElement="c120">
+          <body>Датчики уровня жидкостей (уточняется, есть ли)</body>
+        </ownedComment>
+        <ownedOperation xmi:id="o278" name="isEnough" visibility="public" isAbstract="true">
+          <ownedParameter xmi:id="p279" name="liquid" type="e22" direction="in" />
+          <ownedParameter xmi:id="p280" name="return" type="t6" direction="return" />
+        </ownedOperation>
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="pk122" name="Infrastructure">
+      <ownedComment xmi:type="uml:Comment" xmi:id="cm123" annotatedElement="pk122">
+        <body>Реализация: связь с COM-портом, Modbus, симуляторы, база данных, журналы</body>
+      </ownedComment>
+      <packagedElement xmi:type="uml:Class" xmi:id="c124" name="SerialPortLink">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm125" annotatedElement="c124">
+          <body>Единственный объект, который говорит с COM-портом. Ставит команды в очередь и пишет каждую в технический журнал.</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a281" name="portName" type="t3" visibility="public" />
+        <ownedAttribute xmi:id="a282" name="baudRate" type="t4" visibility="public" />
+        <ownedOperation xmi:id="o283" name="open" visibility="public" />
+        <ownedOperation xmi:id="o284" name="close" visibility="public" />
+        <ownedOperation xmi:id="o285" name="send" visibility="public">
+          <ownedParameter xmi:id="p286" name="command" type="t3" direction="in" />
+          <ownedParameter xmi:id="p287" name="return" type="t3" direction="return" />
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c126" name="ModbusClient">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm127" annotatedElement="c126">
+          <body>Чтение/запись регистров вискозиметра (таблица регистров уточняется)</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a288" name="slaveId" type="t4" visibility="public" />
+        <ownedOperation xmi:id="o289" name="readRegister" visibility="public">
+          <ownedParameter xmi:id="p290" name="address" type="t4" direction="in" />
+          <ownedParameter xmi:id="p291" name="return" type="t4" direction="return" />
+        </ownedOperation>
+        <ownedOperation xmi:id="o292" name="writeRegister" visibility="public">
+          <ownedParameter xmi:id="p293" name="address" type="t4" direction="in" />
+          <ownedParameter xmi:id="p294" name="value" type="t4" direction="in" />
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c128" name="SerialRobot">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm129" annotatedElement="c128">
+          <body>Реальный драйвер для IRobot</body>
+        </ownedComment>
+        <interfaceRealization xmi:id="r130" client="c128" supplier="c110" contract="c110" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c131" name="SimRobot">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm132" annotatedElement="c131">
+          <body>Симулятор для IRobot: работа и тесты без стенда</body>
+        </ownedComment>
+        <interfaceRealization xmi:id="r133" client="c131" supplier="c110" contract="c110" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c134" name="SerialPumps">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm135" annotatedElement="c134">
+          <body>Реальный драйвер для IPumps</body>
+        </ownedComment>
+        <interfaceRealization xmi:id="r136" client="c134" supplier="c112" contract="c112" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c137" name="SimPumps">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm138" annotatedElement="c137">
+          <body>Симулятор для IPumps: работа и тесты без стенда</body>
+        </ownedComment>
+        <interfaceRealization xmi:id="r139" client="c137" supplier="c112" contract="c112" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c140" name="ModbusViscometer">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm141" annotatedElement="c140">
+          <body>Реальный драйвер для IViscometer</body>
+        </ownedComment>
+        <interfaceRealization xmi:id="r142" client="c140" supplier="c114" contract="c114" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c143" name="SimViscometer">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm144" annotatedElement="c143">
+          <body>Симулятор для IViscometer: работа и тесты без стенда</body>
+        </ownedComment>
+        <interfaceRealization xmi:id="r145" client="c143" supplier="c114" contract="c114" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c146" name="SerialAnalyzer">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm147" annotatedElement="c146">
+          <body>Реальный драйвер для IAnalyzer</body>
+        </ownedComment>
+        <interfaceRealization xmi:id="r148" client="c146" supplier="c116" contract="c116" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c149" name="SimAnalyzer">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm150" annotatedElement="c149">
+          <body>Симулятор для IAnalyzer: работа и тесты без стенда</body>
+        </ownedComment>
+        <interfaceRealization xmi:id="r151" client="c149" supplier="c116" contract="c116" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c152" name="SerialThermostat">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm153" annotatedElement="c152">
+          <body>Реальный драйвер для ITrayThermostat</body>
+        </ownedComment>
+        <interfaceRealization xmi:id="r154" client="c152" supplier="c118" contract="c118" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c155" name="SimThermostat">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm156" annotatedElement="c155">
+          <body>Симулятор для ITrayThermostat: работа и тесты без стенда</body>
+        </ownedComment>
+        <interfaceRealization xmi:id="r157" client="c155" supplier="c118" contract="c118" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c158" name="ResultRepository">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm159" annotatedElement="c158">
+          <body>Хранилище результатов, калибровок и рецептов (SQLite)</body>
+        </ownedComment>
+        <ownedOperation xmi:id="o295" name="save" visibility="public">
+          <ownedParameter xmi:id="p296" name="result" type="c90" direction="in" />
+        </ownedOperation>
+        <ownedOperation xmi:id="o297" name="loadProfile" visibility="public">
+          <ownedParameter xmi:id="p298" name="milkType" type="t3" direction="in" />
+          <ownedParameter xmi:id="p299" name="return" type="c94" direction="return" />
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c160" name="TechLog">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm161" annotatedElement="c160">
+          <body>Технический журнал: каждая команда и ответ прибора</body>
+        </ownedComment>
+        <ownedOperation xmi:id="o300" name="write" visibility="public">
+          <ownedParameter xmi:id="p301" name="message" type="t3" direction="in" />
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c162" name="AuditLog">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm163" annotatedElement="c162">
+          <body>Журнал действий: кто и когда менял калибровку, запускал, останавливал</body>
+        </ownedComment>
+        <ownedOperation xmi:id="o302" name="write" visibility="public">
+          <ownedParameter xmi:id="p303" name="user" type="t3" direction="in" />
+          <ownedParameter xmi:id="p304" name="action" type="t3" direction="in" />
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Usage" xmi:id="u427" client="c124" supplier="c160" />
+      <packagedElement xmi:type="uml:Usage" xmi:id="u428" client="c140" supplier="c126" />
+      <packagedElement xmi:type="uml:Usage" xmi:id="u429" client="c126" supplier="c124" />
+      <packagedElement xmi:type="uml:Usage" xmi:id="u430" client="c128" supplier="c124" />
+      <packagedElement xmi:type="uml:Usage" xmi:id="u431" client="c134" supplier="c124" />
+      <packagedElement xmi:type="uml:Usage" xmi:id="u432" client="c146" supplier="c124" />
+      <packagedElement xmi:type="uml:Usage" xmi:id="u433" client="c152" supplier="c124" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="pk164" name="Services">
+      <ownedComment xmi:type="uml:Comment" xmi:id="cm165" annotatedElement="pk164">
+        <body>Бизнес-логика: управляет процессом, используя устройства и данные</body>
+      </ownedComment>
+      <packagedElement xmi:type="uml:Class" xmi:id="c166" name="Session" classifierBehavior="sm434">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm167" annotatedElement="c166">
+          <body>Сеанс работы: инициализация → диагностика → промывка → анализ → финальная промывка</body>
+        </ownedComment>
+        <ownedOperation xmi:id="o305" name="start" visibility="public" />
+        <ownedOperation xmi:id="o306" name="stop" visibility="public" />
+        <ownedOperation xmi:id="o307" name="emergencyStop" visibility="public" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm308" annotatedElement="o307">
+          <body>стоп насосов, игла вверх, затем аварийная промывка</body>
+        </ownedComment>
+        <ownedBehavior xmi:type="uml:StateMachine" xmi:id="sm434" name="SessionLifecycle">
+          <region xmi:id="rg435" name="main">
+            <subvertex xmi:type="uml:Pseudostate" xmi:id="ps436" kind="initial" name="start" />
+            <subvertex xmi:type="uml:State" xmi:id="st437" name="Инициализация" />
+            <subvertex xmi:type="uml:State" xmi:id="st438" name="Диагностика" />
+            <subvertex xmi:type="uml:State" xmi:id="st439" name="Стартовая промывка" />
+            <subvertex xmi:type="uml:State" xmi:id="st440" name="Прогрев лотка" />
+            <subvertex xmi:type="uml:State" xmi:id="st441" name="Готов" />
+            <subvertex xmi:type="uml:State" xmi:id="st442" name="Анализ ячеек" />
+            <subvertex xmi:type="uml:State" xmi:id="st443" name="Финальная промывка" />
+            <subvertex xmi:type="uml:State" xmi:id="st444" name="Авария" />
+            <subvertex xmi:type="uml:State" xmi:id="st445" name="Аварийная промывка" />
+            <transition xmi:id="tr446" name="" source="ps436" target="st437" kind="external" />
+            <transition xmi:id="tr447" name="ок" source="st437" target="st438" kind="external" />
+            <transition xmi:id="tr448" name="ок" source="st438" target="st439" kind="external" />
+            <transition xmi:id="tr449" name="готово" source="st439" target="st440" kind="external" />
+            <transition xmi:id="tr450" name="температура в пороге / демо" source="st440" target="st441" kind="external" />
+            <transition xmi:id="tr451" name="Старт" source="st441" target="st442" kind="external" />
+            <transition xmi:id="tr452" name="лоток пройден" source="st442" target="st443" kind="external" />
+            <transition xmi:id="tr453" name="новый лоток" source="st443" target="st441" kind="external" />
+            <transition xmi:id="tr454" name="нет связи" source="st437" target="st444" kind="external" />
+            <transition xmi:id="tr455" name="ошибка" source="st438" target="st444" kind="external" />
+            <transition xmi:id="tr456" name="ошибок подряд &gt; N / Стоп" source="st442" target="st444" kind="external" />
+            <transition xmi:id="tr457" name="оператор подтвердил" source="st444" target="st445" kind="external" />
+            <transition xmi:id="tr458" name="после устранения" source="st445" target="st441" kind="external" />
+          </region>
+        </ownedBehavior>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c168" name="AnalysisCycle">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm169" annotatedElement="c168">
+          <body>Цикл анализа ячеек из списка, применяет правило ошибок</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a309" name="cellList" type="t3" visibility="public" />
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm310" annotatedElement="a309">
+          <body>например 1-60 или 12,23</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a311" name="errorsInRow" type="t4" visibility="public" />
+        <ownedOperation xmi:id="o312" name="run" visibility="public" />
+        <ownedOperation xmi:id="o313" name="processCell" visibility="public">
+          <ownedParameter xmi:id="p314" name="cell" type="c86" direction="in" />
+          <ownedParameter xmi:id="p315" name="return" type="c90" direction="return" />
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c170" name="WashService">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm171" annotatedElement="c170">
+          <body>Выполняет рецепты промывки</body>
+        </ownedComment>
+        <ownedOperation xmi:id="o316" name="execute" visibility="public">
+          <ownedParameter xmi:id="p317" name="recipe" type="c100" direction="in" />
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c172" name="FlaskScheduler">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm173" annotatedElement="c172">
+          <body>Выбирает, какая колба меряет, какая моется (по кругу)</body>
+        </ownedComment>
+        <ownedOperation xmi:id="o318" name="nextFlask" visibility="public">
+          <ownedParameter xmi:id="p319" name="return" type="c104" direction="return" />
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c174" name="CalibrationService">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm175" annotatedElement="c174">
+          <body>Выбор и редактирование калибровочных таблиц</body>
+        </ownedComment>
+        <ownedOperation xmi:id="o320" name="select" visibility="public">
+          <ownedParameter xmi:id="p321" name="milkType" type="t3" direction="in" />
+          <ownedParameter xmi:id="p322" name="return" type="c94" direction="return" />
+        </ownedOperation>
+        <ownedOperation xmi:id="o323" name="applyTo" visibility="public">
+          <ownedParameter xmi:id="p324" name="result" type="c90" direction="in" />
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c176" name="ReadinessCheck">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm177" annotatedElement="c176">
+          <body>Проверка перед стартом: связь, температура (или демо-режим), жидкости</body>
+        </ownedComment>
+        <ownedOperation xmi:id="o325" name="check" visibility="public">
+          <ownedParameter xmi:id="p326" name="return" type="t6" direction="return" />
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c178" name="ResultService">
+        <ownedComment xmi:type="uml:Comment" xmi:id="cm179" annotatedElement="c178">
+          <body>История, печать, экспорт результатов</body>
+        </ownedComment>
+        <ownedOperation xmi:id="o327" name="print" visibility="public">
+          <ownedParameter xmi:id="p328" name="result" type="c90" direction="in" />
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="as392" name="" memberEnd="end393 end394" navigableOwnedEnd="end393">
+        <ownedEnd xmi:id="end393" name="cycle" type="c168" association="as392" aggregation="composite">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="m395" value="1" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="m396" value="1" />
+        </ownedEnd>
+        <ownedEnd xmi:id="end394" name="session" type="c166" association="as392">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="m397" value="1" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="m398" value="1" />
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="as399" name="" memberEnd="end400 end401" navigableOwnedEnd="end400">
+        <ownedEnd xmi:id="end400" name="settings" type="c106" association="as399">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="m402" value="1" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="m403" value="1" />
+        </ownedEnd>
+        <ownedEnd xmi:id="end401" name="session" type="c166" association="as399">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="m404" value="1" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="m405" value="1" />
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="as406" name="" memberEnd="end407 end408" navigableOwnedEnd="end407">
+        <ownedEnd xmi:id="end407" name="flasks" type="c104" association="as406" aggregation="composite">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="m409" value="5" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="m410" value="5" />
+        </ownedEnd>
+        <ownedEnd xmi:id="end408" name="scheduler" type="c172" association="as406">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="m411" value="1" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="m412" value="1" />
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Usage" xmi:id="u413" client="c166" supplier="c170" />
+      <packagedElement xmi:type="uml:Usage" xmi:id="u414" client="c166" supplier="c176" />
+      <packagedElement xmi:type="uml:Usage" xmi:id="u415" client="c168" supplier="c110" />
+      <packagedElement xmi:type="uml:Usage" xmi:id="u416" client="c168" supplier="c112" />
+      <packagedElement xmi:type="uml:Usage" xmi:id="u417" client="c168" supplier="c116" />
+      <packagedElement xmi:type="uml:Usage" xmi:id="u418" client="c168" supplier="c114" />
+      <packagedElement xmi:type="uml:Usage" xmi:id="u419" client="c168" supplier="c172" />
+      <packagedElement xmi:type="uml:Usage" xmi:id="u420" client="c168" supplier="c174" />
+      <packagedElement xmi:type="uml:Usage" xmi:id="u421" client="c168" supplier="c158" />
+      <packagedElement xmi:type="uml:Usage" xmi:id="u422" client="c170" supplier="c110" />
+      <packagedElement xmi:type="uml:Usage" xmi:id="u423" client="c170" supplier="c112" />
+      <packagedElement xmi:type="uml:Usage" xmi:id="u424" client="c176" supplier="c118" />
+      <packagedElement xmi:type="uml:Usage" xmi:id="u425" client="c176" supplier="c120" />
+      <packagedElement xmi:type="uml:Usage" xmi:id="u426" client="c174" supplier="c162" />
+    </packagedElement>
+  </uml:Model>
+</xmi:XMI>
